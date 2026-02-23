@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesion iniciada</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .container {
+            width: min(92vw, 900px);
+            margin: 40px auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .box {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border-bottom: 1px solid #334155;
+            text-align: left;
+            padding: 10px;
+            vertical-align: top;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+        th {
+            color: #93c5fd;
+        }
+        .btn {
+            background: #e11d48;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .btn:hover {
+            background: #f43f5e;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Bienvenido, <span th:text="${name}">Usuario</span></h1>
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button class="btn" type="submit">Cerrar sesion</button>
+        </form>
+    </div>
+
+    <section class="box">
+        <p><strong>Email:</strong> <span th:text="${email}">user@example.com</span></p>
+        <p>Tambien puedes consultar los datos via API en <code>/api/me</code>.</p>
+    </section>
+
+    <section class="box">
+        <h2>Claims OIDC</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Claim</th>
+                <th>Valor</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="entry : ${claims}">
+                <td th:text="${entry.key}">sub</td>
+                <td th:text="${entry.value}">valor</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

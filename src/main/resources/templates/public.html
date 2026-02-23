@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login con Auth0</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            min-height: 100vh;
+            color: #e2e8f0;
+            display: grid;
+            place-items: center;
+        }
+        .card {
+            width: min(90vw, 540px);
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 32px;
+            box-sizing: border-box;
+            backdrop-filter: blur(8px);
+        }
+        h1 {
+            margin: 0 0 12px;
+            font-size: 1.9rem;
+        }
+        p {
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+        .btn {
+            display: inline-block;
+            background: #0ea5e9;
+            color: #0f172a;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .btn:hover {
+            background: #38bdf8;
+        }
+        .meta {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+<main class="card">
+    <h1>Spring Boot + Auth0</h1>
+    <p>Esta pantalla es publica. Inicia sesion con Auth0 para acceder a la pagina protegida y ver los claims OIDC.</p>
+    <a class="btn" href="/oauth2/authorization/auth0">Iniciar sesion con Auth0</a>
+    <p class="meta">Ruta protegida: <code>/</code> | API: <code>/api/me</code></p>
+</main>
+</body>
+</html>
